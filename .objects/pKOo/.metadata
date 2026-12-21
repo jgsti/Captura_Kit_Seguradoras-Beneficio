@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome Acessar Arquivo",
+  "Type": "App",
+  "Id": "pKOog96fa02fjIuSeQaSsw",
+  "Reference": "y9X_lXCdRkKlyTXDrbOl5g/pKOog96fa02fjIuSeQaSsw",
+  "Created": "2026-12-17T14:18:37.9213506Z",
+  "Updated": "2026-12-17T14:18:37.9213506Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

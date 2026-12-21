@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome Acessar Arquivo",
+  "Type": "Screen",
+  "Id": "u25POIjxnk-ATVHcy4g2vg",
+  "Reference": "y9X_lXCdRkKlyTXDrbOl5g/u25POIjxnk-ATVHcy4g2vg",
+  "ParentRef": "y9X_lXCdRkKlyTXDrbOl5g/mstZkf8IeEK4zMSkur9G5w",
+  "Created": "2026-12-17T14:18:38.4046885Z",
+  "Updated": "2026-12-17T14:18:38.4046885Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

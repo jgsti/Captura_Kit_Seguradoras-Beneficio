@@ -1,0 +1,435 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="BaixarArquivo" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Out_Erro" Type="OutArgument(x:String)" />
+    <x:Property Name="Out_SenhaRejeitada" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="Out_Arquivo" Type="OutArgument(x:String)" />
+    <x:Property Name="In_PastaDownloads" Type="InArgument(x:String)" />
+    <x:Property Name="In_NomeBase" Type="InArgument(x:String)" />
+    <x:Property Name="In_PastaDestino" Type="InArgument(x:String)" />
+    <x:Property Name="In_Senha" Type="InArgument(x:String)" />
+    <x:Property Name="In_Url" Type="InArgument(x:String)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>Windows.Win32.Foundation</x:String>
+      <x:String>Windows.Win32.Graphics.GdiPlus</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Platform.ResourceHandling.Internals</x:String>
+      <x:String>UiPath.Platform</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Windows.GdiPlus</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="BaixarArquivo" sap:VirtualizedContainerService.HintSize="1262,2762" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="destino" />
+      <Variable x:TypeArguments="upr:ILocalResource" Name="arquivoBaixado" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">Out_Arquivo</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">""</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">
+          <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">Out_SenhaRejeitada</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">Out_Erro</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">""</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="524,1489" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Tentar" sap:VirtualizedContainerService.HintSize="522,928" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Acessar Arquivo" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="488,868" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="ed3d52ea-56b1-4035-8820-278d72b69ffe" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="486,673" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Digitar Senha'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" IsPassword="True" ScopeIdentifier="ed3d52ea-56b1-4035-8820-278d72b69ffe" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/backoffice/GDAF.action" DesignTimeRectangle="803, 331, 330, 35" DesignTimeScaleFactor="1" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='senha' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='senha' tag='INPUT' type='password' class='form-control valid' placeholder='Senha' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="c8a34999-259f-4ec1-8587-7b03a941fa14" InformativeScreenshot="2019d0ff3080fcf5d75f21f29809d740.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Acessar Arquivo' /&gt;" SearchSteps="FuzzySelector" Version="V7" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                            <uix:Target DesignTimeRectangle="803, 281, 330, 40" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='P' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='P' type='' class='' aaname='Para acessar o arquivo, insira o CNPJ da empresa contratante' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Para acessar o arquivo, insira o CNPJ da empresa contratante' /&gt;" Guid="a7a1700e-5bd2-4a5d-9161-aff50dca6870" SearchSteps="FuzzySelector" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                        <uix:TargetAnchorable.PointOffset>
+                          <uix:PointOffset />
+                        </uix:TargetAnchorable.PointOffset>
+                      </uix:TargetAnchorable>
+                    </uix:NTypeInto.Target>
+                    <uix:NTypeInto.Text>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">In_Senha</CSharpValue>
+                      </InArgument>
+                    </uix:NTypeInto.Text>
+                    <uix:NTypeInto.VerifyOptions>
+                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                        <uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      </uix:VerifyExecutionTypeIntoOptions>
+                    </uix:NTypeInto.VerifyOptions>
+                  </uix:NTypeInto>
+                  <ui:GetLastDownloadedFile File="{x:Null}" Timeout="{x:Null}" DisplayName="Wait for Download" sap:VirtualizedContainerService.HintSize="452,367" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1" IgnoreFiles="tmp,crdownload,part">
+                    <ui:GetLastDownloadedFile.Body>
+                      <ActivityAction>
+                        <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,245" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Download'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ed3d52ea-56b1-4035-8820-278d72b69ffe" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/backoffice/GDAF.action" DesignTimeRectangle="803, 371, 330, 34" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='btn btn-primary btn-block' aaname='Download' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Download' /&gt;" Guid="b13c90f4-0eae-4681-98ca-2e636c42f7cd" InformativeScreenshot="df79fa8f91e1948eeac26d5e09aaaaf8.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Acessar Arquivo' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+                                <uix:TargetAnchorable.PointOffset>
+                                  <uix:PointOffset />
+                                </uix:TargetAnchorable.PointOffset>
+                              </uix:TargetAnchorable>
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:GetLastDownloadedFile.Body>
+                    <ui:GetLastDownloadedFile.DownloadFolder>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">In_PastaDownloads</CSharpValue>
+                      </InArgument>
+                    </ui:GetLastDownloadedFile.DownloadFolder>
+                    <ui:GetLastDownloadedFile.FileResource>
+                      <OutArgument x:TypeArguments="upr:ILocalResource">
+                        <CSharpReference x:TypeArguments="upr:ILocalResource" sap2010:WorkflowViewState.IdRef="CSharpReference`1_8">arquivoBaixado</CSharpReference>
+                      </OutArgument>
+                    </ui:GetLastDownloadedFile.FileResource>
+                  </ui:GetLastDownloadedFile>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.CloseMode>
+              <InArgument x:TypeArguments="uix:NAppCloseMode">
+                <CSharpValue x:TypeArguments="uix:NAppCloseMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">UiPath.UIAutomationNext.Enums.NAppCloseMode.IfOpenedByAppBrowser</CSharpValue>
+              </InArgument>
+            </uix:NApplicationCard.CloseMode>
+            <uix:NApplicationCard.OpenMode>
+              <InArgument x:TypeArguments="uix:NAppOpenMode">
+                <CSharpValue x:TypeArguments="uix:NAppOpenMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">UiPath.UIAutomationNext.Enums.NAppOpenMode.Always</CSharpValue>
+              </InArgument>
+            </uix:NApplicationCard.OpenMode>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" ContentHash="sQQLwVw3NESe8LUH1kBeiQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAzISURBVGhDxZkJWJVVGsdvyZSjlrgUlKLs2+WyIyIKIgqoKDRTDjYpuOVSSZqWaQ02iQuKEC6UG5pazai59djiQpO4YCb19FTmaNcFtKbkCraoXM4773uW734XP6/WODPnef7P/33f88H5veec7wJquh3jHrdW7jmeHfNeDvQqqbD4bT3aK9x6sk+k7bt+sfBdvzg4mRRl+zghzLo1Oqjy5QCvkvT73LO7tr7LW375/2cQ9Hgvj/ytkYGVClS4Lk5RudC3KTFSGPeNZntig2uGeXTK/Z82Q+DTvR8s+GefiPrvUmIYB0MYJydwgpSgqqZyEcfAheQo9m1fbAhVGtS94r/eyHTvBxBcXQ0BoYGheC2ZAMVOX8CYQ1IsQUUczXMhFZNHw7TungVyuds3aGf2xppr+O7xHSQYZ9dA5a4qIAWu5cmqHg3nkyKxQXSuKJ6TV8ebrbftNIZ5dM490TvC5tjJaAGkgephpRRUUhTTQ2r1PgRKMUJzcIfq+FwUfNnLYkvr1D5bYvy2QcepYBWY2k2CE46A5BKQQ8qdFC5ACayOIHkcgY2hK+ikSB4LqRi9TyRM9fL4bVfqmW6eBfrddcDoYgJAV7vGYwnC52Ssr9X1jsBGEI4cAclrZUxem6iLhWMT9/+6JuijTR2zy2OXLgDFjvGYgJRTTQHJOgdTdQQmSIcEtNI5Uq9wNsyjQ67Ecz3o5fkqwVLPAenYcVF+7JTrpO2idFxMxASGriBrE8PFTpITlPIW4qAtYq5Eoc/jQ+u73v27m7/Y1fGhVqddJCCKJZDeeawA9dJ2sWUuAXtZmAZIsYQ8m0BxOMZC+vxsQhjbFRFQIzGNB70w2i6SdODOgA4YLoNdJTjlApBAlCMQgp/V1QhQ5DTncCEL1xl85mkvj9kS13nc1bmN98IpfR27iVD4TdQLJYEcMc1xV0Kg2oxEaFhdDleOfQxN5+tAG02NwBqOQvPpRWCvGQr26lhUDDQdjmb2wzEiJ1cxztm1OR5r+mF3uM29XSt3ie0Y3hOi1yatzYZjg+IkrA6OA0pguUv6Xb3wcAaHvtXB/rUTG8mUUFGs6XAkazoUicAStJrXsUGqRfFY1ET+4hhP51O4q1Mb7+g3/gAxqIlz0jQwOmZnaCE6ai48UlvpAmhubJRoYpy3MXjn06uwsvIKrEB9ePwanLhgl7Ny2BvxRIoQKBJBI7gLWJWjDlFNCBtEhfP6Dx+EOZ9Cx6RueZEbs1jUxmyI3vgQ7HokXgKKe+p0F+muYkz38dKq5ZJGjJ01V2HC2h8hruAS9JjdwD1uthTGWaWX8Zlr8mkxms+VKzCwH4rAGB3jZgKXMc6LuYNh2BTF4TD5T53zJb7JFFyYUhO5IYsRPDUysihDwEroMz0JGl0pwQL1pfMlAu14M4yvEOCxEjiWYileJ5dN0bP0NWrgSXAoIQteJ4uERUeR8xhrTYfMvL5nmXclh6frE7F+KIvABqI2ZEMkinzp+ER2pqeZ4U5zYIpPy7w2O42pa0MgQ0oanYBj/uKQVtPNk+hrtCbwJbcfy0BIM2s6SIBhGIchsCO2HyQ3o0K1mnvbO91N98Z4ZEWuz4KWSlw9FL5IsrDT8QROTYQB+en4UHb5nW1iYRyPr7mMoDadBGy0U83myHFO5ePwa9VgDUckNAJyEawZ8xDKsQHMyakJnofCyIHt80wPPmouiXh9KAhlcacGwl8fwuY/1UeDtsabwdrTDLUPpcklAXbgnScQY4kmjOWY23Hsqvxu+F4f6anBCYVojo2gB2MzFAdzFU++v9TkNyOhMnzdULCsG8L0TVjWZTKqVw+IBA4vdXHxPLkcwODiBoh60eYQAjnlN5LuubG6U2g+u1RCI+CBIEaykzCXNd1cMGyZ13WbKWRRqjV83RAwkmVtJhtemMqscSHsG5S1Ryj88skRvthx/FiMRAASgajYteoNajbtXWCXqjkgQgsdDOLQTVUB1AjWAjEPQHjKA+HUZh+rKWztYBa+FoFRFq5MHlOdYqrtyIriDXyDDaiXd9+X1yACgbhekC4Bhetr+jo6PY9Sz2xX1+hKLQIGclD7gQCdCzVV+TNshrv9gD98/66PzWSpyISwCoRFv5FSyzLgm9hgdiomiImVAMr3/QLhCKGkYJ1qBrGC19eX7/1Zfld8D6r8CRDlxyGVmqp8mb3Kj8/zGsXoJnPFIBaGkM4aDGFrUBib1wxioajSMT3hVEyw1gAtqiD0srjIW87FzKqD7Gc/gJK5pbBmzkwomz4JyqbmsjWzctjW+Vnw+YZe8NM+vDpVvkIH/KgRaNrvg82hY2wKWZpuC10zkJkJGEUxuXn1IJ5TPXT1QNajPAM+SwzFX9JqeQPbjl0By6x6CJt1kTvBcdfHLVw9G/f8aRjzzBoomjweP0nGuFTp03mwd0kaNOzGd2G/N56CD4Kj9ntjUz5g8i/qayVIUgiCauDoSlQnzchPhJ+PVvMG6vDFIyAhAWcs57mBz1XBvMmTDGFdacnUXPj6rVgO3rS/GyOd/HsXq6nrE9FbQ1cNwl0WsKGrBjrFIasyGInX8bmjm1fwBmjkrWoAM0KZEVK4C838Hh6b9iYsMoC7dY1mB15LhmsfdYOmj7zYnjKPSpNnTmiJgBOwvBmZk4JXpmMD5BmMlFOSJfEBtn5yFUJnXoRQBOTCmGB5rYWGTP/AAOh6LXpqtFOsz5U+XRePp+AFxU+2LzW1T+iSR5AcdGUGkHgzK5VETUjk1ec/ky0A5K5shBAEVCLYkJk/aOBUS332MCycPO46ECMp4MX5427YQEn+KDi1KQKG9m6dZWr1ezd3DrciA4JWpPEmgnmMTaHrRTV6JvXNXGi8+iNvoLa+GfoX2SAYoQk8+HnhjvgiPDWl+DoIIynYBRNHwtxxw6+b1+vteZnM26OV+CPf65m4yuAV6RI0HYJeS0N4zF9TNVHnuawVHiznDdCgJkaubODALRU14/St3/v8sTDv8Udh07JiOPbhblj45CjDExAaze5t2+YB3oB7arf8IARTCnx1AHPkaU51PveqqC05ul62IMbbR69AvwX1EIjgQSjy7Gk7DRY31uKnx8HLox6Bf2zfBE3XrkHRE3m8CaNnSQmW4Am8gTtbu7n7l6TYAhCOxAElJHmgFM2R62t0Eo1XxHVS46s6O+z+4iqU7f4JFr8013BxQ+EJzBk9DPZu3giXL9Xf5ATGwLis9Pd4AzQ6ZvoWKKjAcoQt788CywdgjMKav8z9l6PLPEDOJ2/4M9ty/H2J7zyWPPuk4eJGohOgBvZteRN+amy4aQNzxo+4JPHFKfgu6luvwAKWo8h53N8pJ2gtpzmZ913/GBRWlcPhuk/hXOO3vIHSKa5/2joByhOgBn5suMSvkKsGFkzKuyLxxegw2LcAd5jD+C1PZRo4dyWR+y2jeX4iWkx1/2VCVCMvyh/NjBbXS+00PwF8B261AacTUMNrRnyNglBS8P7LUqX08y1zfS0VZuOvAEaLkxRc6VQ8Jdz9kimPQ+HYHNizaSNvgBpz9RI/N+KPxyW2Y7h1bO3tszDJ5rc0FZQIRO++S/sx4SmMYoIlF0rhc0pPPJ/j8gTmj38MLpyx8l1/cfgQeCEnEw6+ux1fYhvMnzDC5QmMyuy/TWI7j3t6eOb5LElhJAHSTwrjJegkzH3RHc+IOcq1OvpDf802XJyL7vyYHDiyZxfY7XZ4d/0qeP+NCmhubob9O7fw06BnDL8WpX2MGo2OA31nE4iRfMr6apBavSzluudIMcXphosr0Q4XTcqFvZs2wLmTJ6AWtfut1/lPY1e7T+p4bzvX/9zuPtC7gIOhvBHaRzqJ4Hj8CsZl1FQKlzYvc/L854x/LdAD0m4Xjh0uhTtv8IxeN7w+LUebsM7Z3eb3tiGoBunzSgp0fyUZ4ZMZxarmg89QnUQ5fQ3FkQv7s6LJxiAKkD6BFuN1ERK/+N0Inj4+27dr21Ui3ny4dWjt3fUv8VYOWIrgpdIx55AYdy9NQok5Tdp8EnuhOMUQRkkPeyNwpdiQgFv776aWo31G9wIF1g2hvEuTOWi3EoqFq7h7iZgjJS7rCaff6wD7l/UwBPo1So+PMv4PjlsddBqdhgdVEChB6uVV3Ic34FXSh89hzOsr/4Z/Bu69mzXtbQ3HN/jjn4cjDeFcqXD8iIZQH69MifGfD2qkXZxn3gPTYmoInAMvTtIkaknQa2lPgndoz91Qv8OdbSl0/emk15ghA3a6t2vrJZe+/YOaoZfdPdu35L6JlsoHX+hhpSa6LurN3trUBb7f7mY7sdHNuvklt62LJrYqGZF+R6572zvcfbt4JqXFRxWMHZq2i36qzp0w8jJpxoiHv6YaXRd6Ri5jMEymfwPNgGFNczfmygAAAABJRU5ErkJggg==" InformativeScreenshot="2d2acf4985f9757f5a58afde9d3e4c86.jpg" Reference="y9X_lXCdRkKlyTXDrbOl5g/u25POIjxnk-ATVHcy4g2vg" Selector="&lt;html app='chrome.exe' title='Acessar Arquivo' /&gt;" Version="V3">
+                <uix:TargetApp.SapInfo>
+                  <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+                </uix:TargetApp.SapInfo>
+                <uix:TargetApp.Url>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">In_Url</CSharpValue>
+                  </InArgument>
+                </uix:TargetApp.Url>
+              </uix:TargetApp>
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Capturar" sap:VirtualizedContainerService.HintSize="522,401" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">
+                    <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">Out_Erro</CSharpReference>
+                  </OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">"Sem download em 60 s: " + exception.Message</CSharpValue>
+                  </InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Assign_5">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">
+                    <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">Out_SenhaRejeitada</CSharpReference>
+                  </OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">
+                    <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">true</CSharpValue>
+                  </InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Por fim" sap:VirtualizedContainerService.HintSize="522,25" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <If sap:VirtualizedContainerService.HintSize="524,1079" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">arquivoBaixado != null</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,892" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">destino</CSharpReference>
+              </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_28">Path.Combine(In_PastaDestino, In_NomeBase + Path.GetExtension(arquivoBaixado.LocalPath))</CSharpValue>
+              </InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1">
+            <ui:CreateDirectory.Path>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_32">In_PastaDestino</CSharpValue>
+              </InArgument>
+            </ui:CreateDirectory.Path>
+          </ui:CreateDirectory>
+          <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="416,193" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True">
+            <ui:MoveFile.Destination>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_31">destino</CSharpValue>
+              </InArgument>
+            </ui:MoveFile.Destination>
+            <ui:MoveFile.Path>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_30">arquivoBaixado.LocalPath</CSharpValue>
+              </InArgument>
+            </ui:MoveFile.Path>
+          </ui:MoveFile>
+          <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">Out_Arquivo</CSharpReference>
+              </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">destino</CSharpValue>
+              </InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+            <ui:LogMessage.Message>
+              <InArgument x:TypeArguments="x:Object">
+                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_33">"Arquivo salvo em: " + destino</CSharpValue>
+              </InArgument>
+            </ui:LogMessage.Message>
+          </ui:LogMessage>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

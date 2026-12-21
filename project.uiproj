@@ -1,0 +1,6 @@
+{
+  "Name": "Captura_Kit_Seguradoras",
+  "ProjectType": "Process",
+  "Description": "Automação para captura de kits das seguradoras",
+  "MainFile": "Main.xaml"
+}
