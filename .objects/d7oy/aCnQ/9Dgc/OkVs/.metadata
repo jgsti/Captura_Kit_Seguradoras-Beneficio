@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Excel",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "OkVsrug2JEqlR4jwEnGY0w",
+  "Reference": "y9X_lXCdRkKlyTXDrbOl5g/OkVsrug2JEqlR4jwEnGY0w",
+  "ParentRef": "y9X_lXCdRkKlyTXDrbOl5g/9Dgc-t84-UWbE-DjD6xTyw",
+  "Created": "2026-12-22T19:37:24.9185475Z",
+  "Updated": "2026-12-22T19:37:24.9185475Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

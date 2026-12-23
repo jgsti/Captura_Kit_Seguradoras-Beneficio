@@ -1,0 +1,408 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ExportarParcelas" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>Windows.Win32.Foundation</x:String>
+      <x:String>Windows.Win32.Graphics.GdiPlus</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Platform</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Windows.GdiPlus</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ExportarParcelas" sap:VirtualizedContainerService.HintSize="1290,3533" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="upr:ILocalResource" Name="arquivoBaixado" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <If sap:VirtualizedContainerService.HintSize="724,57" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RPA_PORTAL_PASSWORD"))</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">new Exception("Variável de ambiente RPA_PORTAL_PASSWORD não definida")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="724,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1">
+      <ui:CreateDirectory.Path>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">Path.GetDirectoryName(In_Config["ArquivoParcelas"].ToString())</CSharpValue>
+        </InArgument>
+      </ui:CreateDirectory.Path>
+    </ui:CreateDirectory>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Metlife Portais" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="724,3330" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="722,3135" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NCheckState DisplayName="Check App State 'Login'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="688,3075" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="686,2649" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Entrar'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,194" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="login.metlife.com.br/login/dynamic/Login.action" DesignTimeRectangle="803, 318, 330, 34" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='btn btn-primary btn-block' aaname='Entrar ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Entrar' /&gt;" Guid="fbfc311d-fd66-4f81-83e7-4d0e0d7ee5bc" InformativeScreenshot="e31b37fa047921eac970c2b2f35a3bda.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Metlife Portais' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.PointOffset>
+                          <uix:PointOffset />
+                        </uix:TargetAnchorable.PointOffset>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '2ª via de Fatura'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/corretorresponsivo/PortalDoCorretorResponsivo.action" DesignTimeRectangle="748, 484, 129, 16" DesignTimeScaleFactor="1" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='2ª via de Fatura' parentid='DIVStructureBody' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='2ª via de Fatura' parentid='DIVStructureBody' tag='A' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='2ª via de Fatura' /&gt;" Guid="f1d670c0-d688-4534-8671-af3eb9126ede" InformativeScreenshot="72b607cdffc407d388ee1b1653586833.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Bem vindo ao Portal do Corretor' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.PointOffset>
+                          <uix:PointOffset />
+                        </uix:TargetAnchorable.PointOffset>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NSelectItem DisplayName="Select Item '10'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,195" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="50" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+                    <uix:NSelectItem.Items>
+                      <scg:List x:TypeArguments="x:String" Capacity="5">
+                        <x:String>10</x:String>
+                        <x:String>20</x:String>
+                        <x:String>30</x:String>
+                        <x:String>40</x:String>
+                        <x:String>50</x:String>
+                      </scg:List>
+                    </uix:NSelectItem.Items>
+                    <uix:NSelectItem.Target>
+                      <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/corretorresponsivo/PortalDoCorretorResponsivo.action" DesignTimeRectangle="1400, 308, 483, 34" DesignTimeScaleFactor="1" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='qtdRegistros' tag='SELECT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='qtdRegistros' tag='SELECT' type='' class='form-control' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="1d28647e-7478-467e-9381-c74b94761314" InformativeScreenshot="2dcbb234f097fdb26a5567fde5cf4ec1.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Bem vindo ao Portal do Corretor' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.PointOffset>
+                          <uix:PointOffset />
+                        </uix:TargetAnchorable.PointOffset>
+                      </uix:TargetAnchorable>
+                    </uix:NSelectItem.Target>
+                  </uix:NSelectItem>
+                  <uix:NSelectItem DisplayName="Select Item 'Período'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,195" sap2010:WorkflowViewState.IdRef="NSelectItem_2" Item="1 mês" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+                    <uix:NSelectItem.Items>
+                      <scg:List x:TypeArguments="x:String" Capacity="5">
+                        <x:String>Período</x:String>
+                        <x:String>1 mês</x:String>
+                        <x:String>3 meses</x:String>
+                        <x:String>6 meses</x:String>
+                        <x:String>12 meses</x:String>
+                      </scg:List>
+                    </uix:NSelectItem.Items>
+                    <uix:NSelectItem.Target>
+                      <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/corretorresponsivo/PortalDoCorretorResponsivo.action" DesignTimeRectangle="373, 446, 222, 34" DesignTimeScaleFactor="1" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='periodo' tag='SELECT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='periodo' tag='SELECT' type='' class='form-control inline' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="936b4c42-5e5f-40e7-b64d-406336e68516" InformativeScreenshot="0be32557c3791471eb723671dccdbf00.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Bem vindo ao Portal do Corretor' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.PointOffset>
+                          <uix:PointOffset />
+                        </uix:TargetAnchorable.PointOffset>
+                      </uix:TargetAnchorable>
+                    </uix:NSelectItem.Target>
+                  </uix:NSelectItem>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Buscar'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/corretorresponsivo/PortalDoCorretorResponsivo.action" DesignTimeRectangle="1148, 446, 62, 30" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='btoConsultar' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl id='btoConsultar' tag='BUTTON' type='button' class='btn btn-primary botaoAzulClaro' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;Buscar &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Buscar' /&gt;" Guid="461fdecd-ebc1-4cf5-ad15-21b56d516910" InformativeScreenshot="39b1fb8b349c37a986d972725365f484.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Bem vindo ao Portal do Corretor' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.PointOffset>
+                          <uix:PointOffset />
+                        </uix:TargetAnchorable.PointOffset>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NCheckState DisplayName="Check App State 'Excel'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,862" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="650,427" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:GetLastDownloadedFile File="{x:Null}" Timeout="{x:Null}" DisplayName="Wait for Download" sap:VirtualizedContainerService.HintSize="616,367" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1" IgnoreFiles="tmp,crdownload,part">
+                          <ui:GetLastDownloadedFile.Body>
+                            <ActivityAction>
+                              <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,245" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Excel'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="9da0a741-03e7-4504-9c0b-abeb63f40849" Version="V5">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/corretorresponsivo/PortalDoCorretorResponsivo.action" DesignTimeRectangle="401, 844, 34, 16" DesignTimeScaleFactor="1" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='exportlinks' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='exportlinks' tag='SPAN' type='' class='export excel' aaname='Excel ' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Excel' /&gt;" Guid="2d667178-9785-4e27-909d-51252efc65de" InformativeScreenshot="da6ce7a573875340dd4b04d689974508.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Bem vindo ao Portal do Corretor' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+                                      <uix:TargetAnchorable.PointOffset>
+                                        <uix:PointOffset />
+                                      </uix:TargetAnchorable.PointOffset>
+                                    </uix:TargetAnchorable>
+                                  </uix:NClick.Target>
+                                </uix:NClick>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:GetLastDownloadedFile.Body>
+                          <ui:GetLastDownloadedFile.DownloadFolder>
+                            <InArgument x:TypeArguments="x:String">
+                              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">In_Config["PastaDownloadsChrome"].ToString()</CSharpValue>
+                            </InArgument>
+                          </ui:GetLastDownloadedFile.DownloadFolder>
+                          <ui:GetLastDownloadedFile.FileResource>
+                            <OutArgument x:TypeArguments="upr:ILocalResource">
+                              <CSharpReference x:TypeArguments="upr:ILocalResource" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">arquivoBaixado</CSharpReference>
+                            </OutArgument>
+                          </ui:GetLastDownloadedFile.FileResource>
+                        </ui:GetLastDownloadedFile>
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="650,90" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="mlps.metlife.com.br/mlps/dynamic/corretorresponsivo/PortalDoCorretorResponsivo.action" CVScreenId="79205587-6a3b-451b-9793-98d512b9116d" ContentHash="lXWF39SqtEaCw_KNfJuzJg" CvTextArea="400, 844, 36, 15" CvTextArgument="Excel" CvType="Text" DesignTimeRectangle="401, 844, 34, 16" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='exportlinks' tag='SPAN' /&gt;" Guid="9815baf0-cd1f-4e91-b23c-20414a0dcf4b" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACIAAAAQCAYAAABz9a1kAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVEhL7ZIxDoMwDEV7p96Go5QzcAlyiIiFCYkVdlYkxCXc1E6CbdIiUJEY+JIHx4n9bOcBF9ENooUgY1XD82XTVg548Sw1JdVYQE4u+E07QQbI9XT61k2sBjORK6e6nKPwbohZyHt/7rR/IlMHWSxAYDEhFmqh8a7wdUzkSYEwYm4r+qID4x+TZjCFhayavc9FMZ7jI974wT/iV8Q71NMRCvcT9h8Q/ge2QdIx0iGQ8CisaMTT7dWkY6T9IOLTUaexwK8PiTE+QQm3BsGRp8wVwMSqM1VA5+Dr0DGeR4BcQTeIFMAbHm/J91BU7JQAAAAASUVORK5CYII=" InformativeScreenshot="619f6fc1344859874b95842302637dc3.jpg" Reference="y9X_lXCdRkKlyTXDrbOl5g/OkVsrug2JEqlR4jwEnGY0w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Bem vindo ao Portal do Corretor' /&gt;" SearchSteps="Selector, Image, CV" Version="V7" WaitForReadyArgument="Interactive" />
+                    </uix:NCheckState.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NCheckState>
+                  <If sap:VirtualizedContainerService.HintSize="652,755" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Condition>
+                      <InArgument x:TypeArguments="x:Boolean">
+                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">arquivoBaixado != null</CSharpValue>
+                      </InArgument>
+                    </If.Condition>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,419" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="416,193" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True">
+                          <ui:MoveFile.Destination>
+                            <InArgument x:TypeArguments="x:String">
+                              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">In_Config["ArquivoParcelas"].ToString()</CSharpValue>
+                            </InArgument>
+                          </ui:MoveFile.Destination>
+                          <ui:MoveFile.Path>
+                            <InArgument x:TypeArguments="x:String">
+                              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">arquivoBaixado.LocalPath</CSharpValue>
+                            </InArgument>
+                          </ui:MoveFile.Path>
+                        </ui:MoveFile>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+                          <ui:LogMessage.Message>
+                            <InArgument x:TypeArguments="x:Object">
+                              <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">"Arquivo de parcelas atualizado do portal"</CSharpValue>
+                            </InArgument>
+                          </ui:LogMessage.Message>
+                        </ui:LogMessage>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2">
+                          <InArgument x:TypeArguments="s:Exception">
+                            <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">new Exception("A exportação do portal não gerou arquivo")</CSharpValue>
+                          </InArgument>
+                        </Throw>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="686,90" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="login.metlife.com.br/login/dynamic/Login.action" ContentHash="SZNxWvWBM0ewSG8-R6abNQ" DesignTimeRectangle="793, 199, 350, 183" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='formLogin' tag='FORM' /&gt;" Guid="3964a1e0-2709-4a7e-8604-44ea60eeead0" ImageBase64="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" InformativeScreenshot="b8901c3fd39257da84261c1da0044cde.jpg" Reference="y9X_lXCdRkKlyTXDrbOl5g/fe79q_4-rEiHuRscJvC9Tg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Metlife Portais' /&gt;" SearchSteps="Selector, Image" Version="V7" WaitForReadyArgument="Interactive" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.CloseMode>
+        <InArgument x:TypeArguments="uix:NAppCloseMode">
+          <CSharpValue x:TypeArguments="uix:NAppCloseMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">UiPath.UIAutomationNext.Enums.NAppCloseMode.Always</CSharpValue>
+        </InArgument>
+      </uix:NApplicationCard.CloseMode>
+      <uix:NApplicationCard.OpenMode>
+        <InArgument x:TypeArguments="uix:NAppOpenMode">
+          <CSharpValue x:TypeArguments="uix:NAppOpenMode" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">UiPath.UIAutomationNext.Enums.NAppOpenMode.Always</CSharpValue>
+        </InArgument>
+      </uix:NApplicationCard.OpenMode>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" ContentHash="VXHmpvBOCkC1rW1ahINyYQ" IconBase64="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" InformativeScreenshot="eca7a5e8542a567cb7c13bdad36732ae.jpg" Reference="y9X_lXCdRkKlyTXDrbOl5g/9Dgc-t84-UWbE-DjD6xTyw" Selector="&lt;html app='chrome.exe' title='Metlife Portais' /&gt;" Version="V3">
+          <uix:TargetApp.SapInfo>
+            <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+          </uix:TargetApp.SapInfo>
+          <uix:TargetApp.Url>
+            <InArgument x:TypeArguments="x:String">
+              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">In_Config["PortalLoginUrl"].ToString()</CSharpValue>
+            </InArgument>
+          </uix:TargetApp.Url>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

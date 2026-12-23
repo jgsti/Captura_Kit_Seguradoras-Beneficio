@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome Metlife Portais",
+  "Type": "Screen",
+  "Id": "9Dgc-t84-UWbE-DjD6xTyw",
+  "Reference": "y9X_lXCdRkKlyTXDrbOl5g/9Dgc-t84-UWbE-DjD6xTyw",
+  "ParentRef": "y9X_lXCdRkKlyTXDrbOl5g/aCnQQ99wi02oXl8KrYq7cA",
+  "Created": "2026-12-22T19:22:44.3366724Z",
+  "Updated": "2026-12-22T19:22:44.3366724Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
