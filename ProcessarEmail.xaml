@@ -122,7 +122,7 @@
       <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ProcessarEmail" sap:VirtualizedContainerService.HintSize="1290,4762" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ProcessarEmail" sap:VirtualizedContainerService.HintSize="524,4612" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="str:Match" Name="mEnd" />
       <Variable x:TypeArguments="x:String" Name="textoDoc" />
@@ -1032,7 +1032,7 @@
                   <ui:AddDataRow DataRow="{x:Null}" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="488,57" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
                     <ui:AddDataRow.ArrayRow>
                       <InArgument x:TypeArguments="s:Object[]">
-                        <CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_42">new object[] { DateTime.Now, In_Seguradora["Nome"].ToString(), In_Email.Subject, nomeExibicao, tipo, statusLink, "", statusLink == "NoLinks" ? "Link não encontrado no e-mail" : statusLink == "HostBlocked" ? "Domínio fora do HostPermitido" : "Já baixado" }</CSharpValue>
+                        <CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_42">new object[] { DateTime.Now, In_Seguradora["Nome"].ToString(), In_Email.Subject, nomeExibicao, tipo, statusLink, "", statusLink == "NoLinks" ? "Documento não enviado neste e-mail (não é erro)" : statusLink == "HostBlocked" ? "Domínio fora do HostPermitido" : "Já baixado" }</CSharpValue>
                       </InArgument>
                     </ui:AddDataRow.ArrayRow>
                     <ui:AddDataRow.DataTable>
@@ -1050,7 +1050,7 @@
                   <If sap:VirtualizedContainerService.HintSize="488,48" sap2010:WorkflowViewState.IdRef="If_8">
                     <If.Condition>
                       <InArgument x:TypeArguments="x:Boolean">
-                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">statusLink != "Skipped"</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">statusLink != "Skipped" &amp;&amp; statusLink != "NoLinks"</CSharpValue>
                       </InArgument>
                     </If.Condition>
                     <sap:WorkflowViewStateService.ViewState>
@@ -1457,7 +1457,7 @@
             <If sap:VirtualizedContainerService.HintSize="488,1371" sap2010:WorkflowViewState.IdRef="If_18">
               <If.Condition>
                 <InArgument x:TypeArguments="x:Boolean">
-                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_95">linhaDoc["RegexEndosso"].ToString() != ""</CSharpValue>
+                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_95">linhaDoc["RegexEndosso"].ToString() != "" &amp;&amp; Directory.GetFiles(pastaCliente, linhaDoc["TipoDoc"].ToString() + ".pdf").Length &gt; 0</CSharpValue>
                 </InArgument>
               </If.Condition>
               <If.Then>
@@ -1655,7 +1655,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CreateDirectory>
-    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each linha" sap:VirtualizedContainerService.HintSize="524,239" sap2010:WorkflowViewState.IdRef="ForEach`1_3">
+    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each linha" sap:VirtualizedContainerService.HintSize="452,207" sap2010:WorkflowViewState.IdRef="ForEach`1_3">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
@@ -1667,10 +1667,10 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="If_16">
+            <If sap:VirtualizedContainerService.HintSize="452,667" sap2010:WorkflowViewState.IdRef="If_16">
               <If.Condition>
                 <InArgument x:TypeArguments="x:Boolean">
-                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_81">linha["NomeImportacao"].ToString() != ""</CSharpValue>
+                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_81">linha["NomeImportacao"].ToString() != "" &amp;&amp; Directory.GetFiles(pastaCliente, linha["TipoDoc"].ToString() + ".*").Length &gt; 0</CSharpValue>
                 </InArgument>
               </If.Condition>
               <sap:WorkflowViewStateService.ViewState>
@@ -1680,7 +1680,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,336" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,503" sap2010:WorkflowViewState.IdRef="Sequence_35">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1740,7 +1740,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </Assign>
-                  <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="CopyFile_1">
+                  <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="416,224" sap2010:WorkflowViewState.IdRef="CopyFile_1" Overwrite="True">
                     <ui:CopyFile.Destination>
                       <InArgument x:TypeArguments="x:String">
                         <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_86">destinoFinal</CSharpValue>
@@ -1753,7 +1753,7 @@
                     </ui:CopyFile.Path>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>

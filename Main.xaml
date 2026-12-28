@@ -469,7 +469,7 @@
           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info">
             <ui:LogMessage.Message>
               <InArgument x:TypeArguments="x:Object">
-                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_32">"Concluído. OK: " + dtLog.Select("Status = 'Ok'").Length + " | Importados: " + dtLog.Select("Status = 'Importado'").Length + " | Falhas: " + dtLog.Select("Status &lt;&gt; 'Ok' AND Status &lt;&gt; 'Skipped' AND Status &lt;&gt; 'Importado'").Length + " | Relatório: " + caminhoRelatorio</CSharpValue>
+                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_32">"Concluído. OK: " + dtLog.Select("Status = 'Ok'").Length + " | Importados: " + dtLog.Select("Status = 'Importado'").Length + " | Falhas: " + dtLog.Select("Status &lt;&gt; 'Ok' AND Status &lt;&gt; 'Skipped' AND Status &lt;&gt; 'Importado' AND Status &lt;&gt; 'NoLinks'").Length + " | Relatório: " + caminhoRelatorio</CSharpValue>
               </InArgument>
             </ui:LogMessage.Message>
             <sap:WorkflowViewStateService.ViewState>
