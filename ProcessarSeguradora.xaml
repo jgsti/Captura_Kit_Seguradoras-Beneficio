@@ -251,7 +251,20 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ProcessarEmail - Invoke Workflow File (ProcessarEmail.xaml)" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ProcessarEmail.xaml">
+                        <Switch x:TypeArguments="x:String" DisplayName="Switch - Workflow da seguradora">
+                          <Switch.Expression>
+                            <InArgument x:TypeArguments="x:String">
+                              <CSharpValue x:TypeArguments="x:String">In_Seguradora["Workflow"].ToString().Trim()</CSharpValue>
+                            </InArgument>
+                          </Switch.Expression>
+                          <Switch.Default>
+                            <Throw DisplayName="Throw - Workflow não configurado">
+                              <InArgument x:TypeArguments="s:Exception">
+                                <CSharpValue x:TypeArguments="s:Exception">new BusinessRuleException("WorkflowNotConfigured||Coluna Workflow da aba Seguradoras com valor desconhecido: '" + In_Seguradora["Workflow"].ToString() + "'")</CSharpValue>
+                              </InArgument>
+                            </Throw>
+                          </Switch.Default>
+                          <ui:InvokeWorkflowFile x:Key="ProcessarEmail.xaml" ArgumentsVariable="{x:Null}" DisplayName="ProcessarEmail - Invoke Workflow File (ProcessarEmail.xaml)" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ProcessarEmail.xaml">
                           <ui:InvokeWorkflowFile.Arguments>
                             <InOutArgument x:TypeArguments="sd:DataTable" x:Key="InOut_dtLog">
                               <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">InOut_dtLog</CSharpReference>
@@ -282,6 +295,26 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                         </ui:InvokeWorkflowFile>
+                          <ui:InvokeWorkflowFile x:Key="ProcessarEmail_Prudential.xaml" ArgumentsVariable="{x:Null}" DisplayName="ProcessarEmail_Prudential - Invoke Workflow File (ProcessarEmail_Prudential.xaml)" UnSafe="False" WorkflowFileName="ProcessarEmail_Prudential.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="InOut_dtLog">
+                                <CSharpReference x:TypeArguments="sd:DataTable">InOut_dtLog</CSharpReference>
+                              </InOutArgument>
+                              <InArgument x:TypeArguments="snm:MailMessage" x:Key="In_Email">
+                                <CSharpValue x:TypeArguments="snm:MailMessage">email</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="sd:DataTable" x:Key="In_dtLinks">
+                                <CSharpValue x:TypeArguments="sd:DataTable">In_dtLinks</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="sd:DataRow" x:Key="In_Seguradora">
+                                <CSharpValue x:TypeArguments="sd:DataRow">In_Seguradora</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="In_Config">
+                                <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)">In_Config</CSharpValue>
+                              </InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                        </Switch>
                         <ui:MoveIMAPMailMessageToFolder ClientName="{x:Null}" ClientVersion="{x:Null}" Password="{x:Null}" UseOAuth="{x:Null}" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Move IMAP Emai" EnableSSL="True" FromFolder="INBOX" sap:VirtualizedContainerService.HintSize="416,218" sap2010:WorkflowViewState.IdRef="MoveIMAPMailMessageToFolder_1" IgnoreCRL="False" SecureConnection="SslOnConnect" UseISConnection="False">
                           <ui:MoveIMAPMailMessageToFolder.ConnectionDetailsBackupSlot>
                             <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
@@ -299,7 +332,7 @@
                           </ui:MoveIMAPMailMessageToFolder.Email>
                           <ui:MoveIMAPMailMessageToFolder.MailFolder>
                             <InArgument x:TypeArguments="x:String">
-                              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">In_Config["PastaImapProcessados"].ToString()</CSharpValue>
+                              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">In_Seguradora["PastaImapProcessados"].ToString()</CSharpValue>
                             </InArgument>
                           </ui:MoveIMAPMailMessageToFolder.MailFolder>
                           <ui:MoveIMAPMailMessageToFolder.MailMessage>

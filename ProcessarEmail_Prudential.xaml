@@ -1,0 +1,263 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ProcessarEmail_Prudential" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:upap="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InOut_dtLog" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="In_Email" Type="InArgument(snm:MailMessage)" />
+    <x:Property Name="In_dtLinks" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="In_Seguradora" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="In_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.PDF.Activities.PDF</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.CodePages</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="PROCESSAR EMAIL PRUDENTIAL">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="str:Match" Name="mAssunto" />
+      <Variable x:TypeArguments="x:String" Name="nomeCliente" />
+      <Variable x:TypeArguments="x:String" Name="nomeExibicao" />
+      <Variable x:TypeArguments="x:String" Name="mes" />
+      <Variable x:TypeArguments="x:String" Name="ano" />
+      <Variable x:TypeArguments="x:String" Name="apolice" />
+      <Variable x:TypeArguments="x:String" Name="pastaCliente" />
+      <Variable x:TypeArguments="x:String" Name="pastaImportacao" />
+      <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="listaAnexos" />
+      <Variable x:TypeArguments="sd:DataRow[]" Name="linhasLink" />
+      <Variable x:TypeArguments="x:String" Name="origem" />
+      <Variable x:TypeArguments="x:String" Name="nomeFinal" />
+      <Variable x:TypeArguments="x:String" Name="destinoFinal" />
+      <Variable x:TypeArguments="x:Int32" Name="qtdImportados" />
+    </Sequence.Variables>
+<ui:LogMessage DisplayName="Log - Início Prudential" Level="Info">
+  <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object">"Início Prudential | Assunto: " + In_Email.Subject</CSharpValue></InArgument></ui:LogMessage.Message>
+</ui:LogMessage>
+<Assign DisplayName="Assign - Ler assunto (Regex)">
+  <Assign.To><OutArgument x:TypeArguments="str:Match"><CSharpReference x:TypeArguments="str:Match">mAssunto</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="str:Match"><CSharpValue x:TypeArguments="str:Match">Regex.Match(In_Email.Subject, In_Seguradora["RegexAssunto"].ToString(), RegexOptions.IgnoreCase)</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<If DisplayName="If - Assunto reconhecido?">
+  <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean">!mAssunto.Success</CSharpValue></InArgument></If.Condition>
+  <If.Then><Sequence DisplayName="Assunto fora do padrão">
+<Throw DisplayName="Throw - Assunto fora do padrão">
+  <InArgument x:TypeArguments="s:Exception"><CSharpValue x:TypeArguments="s:Exception">new BusinessRuleException("SubjectNotRecognized||Assunto fora do padrão Prudential")</CSharpValue></InArgument>
+</Throw>
+</Sequence></If.Then>
+</If>
+<Assign DisplayName="Assign - nomeCliente">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">nomeCliente</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">mAssunto.Groups["cliente"].Value.Trim()</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign - mes">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">mes</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">mAssunto.Groups["mes"].Value</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign - ano">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">ano</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">mAssunto.Groups["ano"].Value</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign - apolice (apólice-sub)">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">apolice</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">mAssunto.Groups["apolice"].Value + "-" + mAssunto.Groups["sub"].Value</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign - nomeExibicao (nome seguro para pasta)">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">nomeExibicao</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">Regex.Replace(string.Concat(nomeCliente.Select(c =&gt; Path.GetInvalidFileNameChars().Contains(c) || c == ',' ? ' ' : c)), "\\s+", " ").Trim()</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign - pastaCliente">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">pastaCliente</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">Path.Combine(In_Seguradora["PastaSaida"].ToString(), nomeExibicao, ano + "-" + mes + "_" + apolice)</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign - pastaImportacao">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">pastaImportacao</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">In_Seguradora["PastaImportacao"].ToString()</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Pasta do cliente">
+  <ui:CreateDirectory.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">pastaCliente</CSharpValue></InArgument></ui:CreateDirectory.Path>
+</ui:CreateDirectory>
+<ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Pasta de importação">
+  <ui:CreateDirectory.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">pastaImportacao</CSharpValue></InArgument></ui:CreateDirectory.Path>
+</ui:CreateDirectory>
+<ui:SaveMailAttachments ResourceAttachments="{x:Null}" DisplayName="Save Attachments - Anexos do e-mail" ExcludeInlineAttachments="True" OverwriteExisting="True">
+  <ui:SaveMailAttachments.Attachments><OutArgument x:TypeArguments="scg:IEnumerable(x:String)"><CSharpReference x:TypeArguments="scg:IEnumerable(x:String)">listaAnexos</CSharpReference></OutArgument></ui:SaveMailAttachments.Attachments>
+  <ui:SaveMailAttachments.FolderPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">pastaCliente</CSharpValue></InArgument></ui:SaveMailAttachments.FolderPath>
+  <ui:SaveMailAttachments.Message><InArgument x:TypeArguments="snm:MailMessage"><CSharpValue x:TypeArguments="snm:MailMessage">In_Email</CSharpValue></InArgument></ui:SaveMailAttachments.Message>
+</ui:SaveMailAttachments>
+<Assign DisplayName="Assign - Tipos de documento da Prudential">
+  <Assign.To><OutArgument x:TypeArguments="sd:DataRow[]"><CSharpReference x:TypeArguments="sd:DataRow[]">linhasLink</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="sd:DataRow[]"><CSharpValue x:TypeArguments="sd:DataRow[]">In_dtLinks.Select("Seguradora = '" + In_Seguradora["Id"].ToString() + "'")</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign - Zerar contador">
+  <Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32">qtdImportados</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32">0</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each linha - Tipos de documento">
+  <ui:ForEach.Body>
+    <ActivityAction x:TypeArguments="sd:DataRow">
+      <ActivityAction.Argument><DelegateInArgument x:TypeArguments="sd:DataRow" Name="linha" /></ActivityAction.Argument>
+      <Sequence DisplayName="Body">
+<Assign DisplayName="Assign - Anexo deste tipo">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">origem</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">(listaAnexos ?? new List&lt;string&gt;()).FirstOrDefault(f =&gt; Regex.IsMatch(Path.GetFileName(f), linha["RegexRotulo"].ToString(), RegexOptions.IgnoreCase)) ?? ""</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<If DisplayName="If - Anexo veio no e-mail?">
+  <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean">origem == ""</CSharpValue></InArgument></If.Condition>
+  <If.Then><Sequence DisplayName="Não veio">
+<ui:AddDataRow DataRow="{x:Null}" DisplayName="Add Data Row - Log documento não enviado">
+  <ui:AddDataRow.ArrayRow><InArgument x:TypeArguments="s:Object[]"><CSharpValue x:TypeArguments="s:Object[]">new object[] { DateTime.Now, In_Seguradora["Nome"].ToString(), In_Email.Subject, nomeExibicao, linha["NomeImportacao"].ToString(), "NoLinks", "", "Documento não enviado neste e-mail (não é erro)" }</CSharpValue></InArgument></ui:AddDataRow.ArrayRow>
+  <ui:AddDataRow.DataTable><InOutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable">InOut_dtLog</CSharpReference></InOutArgument></ui:AddDataRow.DataTable>
+</ui:AddDataRow>
+</Sequence></If.Then>
+<If.Else><Sequence DisplayName="Veio">
+<Assign DisplayName="Assign - nomeFinal ({mês}_{TIPO}_{original})">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">nomeFinal</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">mes + "_" + linha["NomeImportacao"].ToString() + "_" + Path.GetFileName(origem)</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Move File - Renomear na pasta do cliente" Overwrite="True">
+  <ui:MoveFile.Destination><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">Path.Combine(pastaCliente, nomeFinal)</CSharpValue></InArgument></ui:MoveFile.Destination>
+  <ui:MoveFile.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">origem</CSharpValue></InArgument></ui:MoveFile.Path>
+</ui:MoveFile>
+<Assign DisplayName="Assign - destinoFinal">
+  <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String">destinoFinal</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">Path.Combine(pastaImportacao, nomeFinal)</CSharpValue></InArgument></Assign.Value>
+</Assign>
+<ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Copy File - Enviar para importação" Overwrite="True">
+  <ui:CopyFile.Destination><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">destinoFinal</CSharpValue></InArgument></ui:CopyFile.Destination>
+  <ui:CopyFile.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String">Path.Combine(pastaCliente, nomeFinal)</CSharpValue></InArgument></ui:CopyFile.Path>
+</ui:CopyFile>
+<ui:AddDataRow DataRow="{x:Null}" DisplayName="Add Data Row - Log importado">
+  <ui:AddDataRow.ArrayRow><InArgument x:TypeArguments="s:Object[]"><CSharpValue x:TypeArguments="s:Object[]">new object[] { DateTime.Now, In_Seguradora["Nome"].ToString(), In_Email.Subject, nomeExibicao, linha["NomeImportacao"].ToString(), "Importado", destinoFinal, "" }</CSharpValue></InArgument></ui:AddDataRow.ArrayRow>
+  <ui:AddDataRow.DataTable><InOutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable">InOut_dtLog</CSharpReference></InOutArgument></ui:AddDataRow.DataTable>
+</ui:AddDataRow>
+<Assign DisplayName="Assign - Somar importado">
+  <Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32">qtdImportados</CSharpReference></OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32">qtdImportados + 1</CSharpValue></InArgument></Assign.Value>
+</Assign>
+</Sequence></If.Else>
+</If>
+      </Sequence>
+    </ActivityAction>
+  </ui:ForEach.Body>
+  <ui:ForEach.Values><InArgument x:TypeArguments="sc:IEnumerable"><CSharpValue x:TypeArguments="sc:IEnumerable">linhasLink</CSharpValue></InArgument></ui:ForEach.Values>
+</ui:ForEach>
+<If DisplayName="If - Nenhum anexo importado?">
+  <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean">qtdImportados == 0</CSharpValue></InArgument></If.Condition>
+  <If.Then><Sequence DisplayName="Nenhum anexo">
+<Throw DisplayName="Throw - Nenhum anexo do kit">
+  <InArgument x:TypeArguments="s:Exception"><CSharpValue x:TypeArguments="s:Exception">new BusinessRuleException("AnexosMissing|" + nomeExibicao + "|Nenhum anexo do kit (_01/_02/_03) encontrado no e-mail")</CSharpValue></InArgument>
+</Throw>
+</Sequence></If.Then>
+</If>
+<ui:LogMessage DisplayName="Log - Fim Prudential" Level="Info">
+  <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object">"Fim Prudential | Cliente: " + nomeExibicao + " | Competência: " + mes + "/" + ano + " | Apólice: " + apolice + " | Importados: " + qtdImportados</CSharpValue></InArgument></ui:LogMessage.Message>
+</ui:LogMessage>
+  </Sequence>
+</Activity>
